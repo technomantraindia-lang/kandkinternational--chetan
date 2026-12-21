@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (event) => {
       const href = anchor.getAttribute('href');
-      if (!href || href === '#') return;
+      if (!href || href === '#' || href === '#enquiry' || anchor.hasAttribute('data-open-enquiry')) return;
       if (href === '#top') {
         event.preventDefault();
         scrollToTarget(0);
@@ -152,18 +152,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Header Products dropdown toggle & active nav link indicator
+  // Header Products hover accessibility & active nav link indicator
   if (navDropdown && navDropdownTrigger) {
-    navDropdownTrigger.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const open = navDropdown.classList.toggle('is-open');
-      navDropdownTrigger.setAttribute('aria-expanded', String(open));
+    navDropdown.addEventListener('mouseenter', () => {
+      navDropdown.classList.add('is-open');
+    });
+
+    navDropdown.addEventListener('mouseleave', () => {
+      navDropdown.classList.remove('is-open');
     });
 
     document.addEventListener('click', (event) => {
       if (!navDropdown.contains(event.target)) {
         navDropdown.classList.remove('is-open');
-        navDropdownTrigger.setAttribute('aria-expanded', 'false');
       }
     });
   }
@@ -213,15 +214,22 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   quoteTriggers.forEach((trigger) => {
+    if (trigger.hasAttribute('data-open-enquiry')) return;
     trigger.addEventListener('click', () => {
       focusQuoteForProduct(trigger.dataset.product);
     });
   });
 
+  const buyerProductSelect = document.getElementById('buyer-product');
+
   footerProductLinks.forEach((link) => {
     link.addEventListener('click', () => {
-      if (buyerMessageInput && link.dataset.product) {
-        buyerMessageInput.value = `Inquiry regarding ${link.dataset.product} — please share wholesale pricing.`;
+      const prod = link.dataset.product;
+      if (buyerProductSelect && prod) {
+        buyerProductSelect.value = prod;
+      }
+      if (buyerMessageInput && prod) {
+        buyerMessageInput.value = `Inquiry regarding ${prod} — please share wholesale pricing.`;
       }
     });
   });
@@ -259,13 +267,27 @@ document.addEventListener('DOMContentLoaded', () => {
       formError.hidden = true;
 
       const formData = new FormData(rfqForm);
-      const name = String(formData.get('name') || '').trim();
+      const firstName = String(formData.get('first_name') || '').trim();
+      const lastName = String(formData.get('last_name') || '').trim();
+      const name = String(formData.get('name') || `${firstName} ${lastName}`).trim();
       const email = String(formData.get('email') || '').trim();
-      const phone = String(formData.get('phone') || '').trim();
+      const countryCode = String(formData.get('country_code') || '').trim();
+      const rawPhone = String(formData.get('phone') || '').trim();
+      const phone = countryCode && rawPhone && !rawPhone.startsWith('+') ? `${countryCode} ${rawPhone}` : rawPhone;
+      const requirement = String(formData.get('requirement') || '').trim();
+      const orderVolume = String(formData.get('order_volume') || '').trim();
+      const productCategory = String(formData.get('product_category') || '').trim();
+      const company = String(formData.get('company') || '').trim();
       const message = String(formData.get('message') || '').trim();
 
-      if (!name || !email || !phone || !message) {
-        formError.textContent = 'Please complete your full name, phone number, email address, and message.';
+      if (!name || !email || !rawPhone || !message) {
+        formError.textContent = 'Please complete your name, phone number, email address, and message.';
+        formError.hidden = false;
+        return;
+      }
+
+      if (rfqForm.querySelector('#buyer-product') && (!orderVolume || !productCategory)) {
+        formError.textContent = 'Please select your product category and order volume.';
         formError.hidden = false;
         return;
       }
@@ -284,6 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
         `Name: ${name}`,
         `Phone: ${phone}`,
         `Email: ${email}`,
+        ...(company ? [`Company / Brand: ${company}`] : []),
+        ...(productCategory ? [`Product Category: ${productCategory}`] : []),
+        ...(requirement ? [`Requirement / Purpose: ${requirement}`] : []),
+        ...(orderVolume ? [`Order Volume: ${orderVolume}`] : []),
         `Message: ${message}`,
       ];
 
@@ -524,5 +550,469 @@ document.addEventListener('DOMContentLoaded', () => {
       cursorRing.classList.remove('is-visible');
       cursorDot.classList.remove('is-visible');
     });
+  }
+
+  // Send an Enquiry Blurred Modal Controller
+  const enquiryModal = document.getElementById('enquiry-modal');
+  const enquiryModalClose = document.getElementById('enquiry-modal-close');
+  const openEnquiryTriggers = document.querySelectorAll('[data-open-enquiry]');
+  const modalForm = document.getElementById('modal-rfq-form');
+  const modalSuccess = document.getElementById('modal-rfq-success');
+  const modalError = document.getElementById('modal-form-error');
+  const modalSummary = document.getElementById('modal-success-summary');
+  const modalMailto = document.getElementById('modal-mailto-launch');
+  const modalWhatsapp = document.getElementById('modal-whatsapp-launch');
+  const modalResetBtn = document.getElementById('modal-reset-btn');
+  const modalFirstInput = document.getElementById('modal-first-name');
+  const modalProductSelect = document.getElementById('modal-product');
+  const modalMessageInput = document.getElementById('modal-message');
+
+  if (enquiryModal) {
+    const openEnquiryModal = (productName) => {
+      if (mobileDrawer && !mobileDrawer.hidden) {
+        mobileDrawer.hidden = true;
+        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (productName && modalProductSelect) {
+        modalProductSelect.value = productName;
+      }
+      if (productName && modalMessageInput && !modalMessageInput.value.trim()) {
+        modalMessageInput.value = `Inquiry regarding ${productName} — please share catalog, MOQ, and export pricing.`;
+      }
+      enquiryModal.hidden = false;
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(() => {
+        enquiryModal.classList.add('is-open');
+        if (modalFirstInput) {
+          setTimeout(() => modalFirstInput.focus({ preventScroll: true }), 120);
+        }
+      });
+    };
+
+    const closeEnquiryModal = () => {
+      enquiryModal.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+      setTimeout(() => {
+        if (!enquiryModal.classList.contains('is-open')) {
+          enquiryModal.hidden = true;
+        }
+      }, 240);
+    };
+
+    openEnquiryTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        openEnquiryModal(trigger.dataset.product || '');
+      });
+    });
+
+    if (enquiryModalClose) {
+      enquiryModalClose.addEventListener('click', closeEnquiryModal);
+    }
+
+    enquiryModal.addEventListener('click', (event) => {
+      if (event.target === enquiryModal) {
+        closeEnquiryModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && enquiryModal.classList.contains('is-open')) {
+        closeEnquiryModal();
+      }
+    });
+
+    if (window.location.search.includes('enquiry=open') || window.location.hash === '#enquiry') {
+      openEnquiryModal('');
+    }
+  }
+
+  if (modalForm && modalSuccess) {
+    modalForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (modalError) modalError.hidden = true;
+
+      const formData = new FormData(modalForm);
+      const firstName = String(formData.get('first_name') || '').trim();
+      const lastName = String(formData.get('last_name') || '').trim();
+      const fullName = `${firstName} ${lastName}`.trim();
+      const email = String(formData.get('email') || '').trim();
+      const countryCode = String(formData.get('country_code') || '+91').trim();
+      const rawPhone = String(formData.get('phone') || '').trim();
+      const phone = rawPhone && !rawPhone.startsWith('+') ? `${countryCode} ${rawPhone}` : rawPhone;
+      const productCategory = String(formData.get('product_category') || '').trim();
+      const orderVolume = String(formData.get('order_volume') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+
+      if (!firstName || !lastName || !email || !rawPhone || !productCategory || !orderVolume || !message) {
+        if (modalError) {
+          modalError.textContent = 'Please complete all required fields before submitting your enquiry.';
+          modalError.hidden = false;
+        }
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (modalError) {
+          modalError.textContent = 'Please enter a valid email address.';
+          modalError.hidden = false;
+        }
+        return;
+      }
+
+      const subject = `Apparel Enquiry from ${fullName}`;
+      const formattedBody = [
+        'Hello K&K INTERNATIONAL PRIVATE LIMITED,',
+        '',
+        `Name: ${fullName}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Product Category: ${productCategory}`,
+        `Order Volume: ${orderVolume}`,
+        `Message: ${message}`,
+      ].join('\n');
+
+      if (modalMailto) {
+        modalMailto.href = `mailto:kuwar@kandkinternational.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`;
+      }
+      if (modalWhatsapp) {
+        modalWhatsapp.href = `https://wa.me/917567405111?text=${encodeURIComponent(formattedBody)}`;
+      }
+      if (modalSummary) {
+        modalSummary.textContent = `Thank you, ${fullName}. Your enquiry is ready to send directly to kuwar@kandkinternational.com or +91 7567405111.`;
+      }
+
+      modalForm.hidden = true;
+      modalSuccess.hidden = false;
+      showToast('Wholesale enquiry ready to send');
+    });
+
+    if (modalResetBtn) {
+      modalResetBtn.addEventListener('click', () => {
+        modalForm.reset();
+        modalSuccess.hidden = true;
+        modalForm.hidden = false;
+      });
+    }
+  }
+
+  // Product Detail Page Interactivity (Thumbnails, Zoom Lightbox, Tabs, Dynamic Category)
+  const pdMainImg = document.getElementById('pd-main-img');
+  const pdThumbs = document.querySelectorAll('.pd-thumb');
+  const pdZoomBtn = document.getElementById('pd-zoom-btn');
+  const pdLightbox = document.getElementById('pd-lightbox');
+  const pdLightboxImg = document.getElementById('pd-lightbox-img');
+  const pdLightboxClose = document.getElementById('pd-lightbox-close');
+  const pdTabBtns = document.querySelectorAll('.pd-tab-btn');
+  const pdTabPanels = document.querySelectorAll('.pd-tab-panel');
+
+  if (pdMainImg && pdThumbs.length > 0) {
+    let swapTimer = null;
+    const activateThumb = (btn) => {
+      const nextSrc = btn.dataset.src;
+      if (!nextSrc) return;
+      const wasActive = btn.classList.contains('is-active');
+      pdThumbs.forEach((t) => {
+        const isCurrent = t === btn;
+        t.classList.toggle('is-active', isCurrent);
+        t.setAttribute('aria-selected', String(isCurrent));
+      });
+      if (wasActive && pdMainImg.getAttribute('src') === nextSrc) return;
+
+      const thumbImg = btn.querySelector('img');
+      if (thumbImg && thumbImg.alt) {
+        pdMainImg.alt = thumbImg.alt;
+      }
+
+      if (swapTimer) clearTimeout(swapTimer);
+      pdMainImg.classList.add('is-swapping');
+      swapTimer = setTimeout(() => {
+        pdMainImg.src = nextSrc;
+        pdMainImg.classList.remove('is-swapping');
+      }, 90);
+    };
+
+    pdThumbs.forEach((btn) => {
+      btn.addEventListener('mouseenter', () => activateThumb(btn));
+      btn.addEventListener('focus', () => activateThumb(btn));
+      btn.addEventListener('click', () => activateThumb(btn));
+    });
+  }
+
+  if (pdZoomBtn && pdLightbox && pdLightboxImg && pdMainImg) {
+    const closeLightbox = () => {
+      pdLightbox.hidden = true;
+    };
+    pdZoomBtn.addEventListener('click', () => {
+      pdLightboxImg.src = pdMainImg.src;
+      pdLightbox.hidden = false;
+    });
+    if (pdLightboxClose) {
+      pdLightboxClose.addEventListener('click', closeLightbox);
+    }
+    pdLightbox.addEventListener('click', (event) => {
+      if (event.target === pdLightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !pdLightbox.hidden) closeLightbox();
+    });
+  }
+
+  if (pdTabBtns.length > 0 && pdTabPanels.length > 0) {
+    pdTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tabKey = btn.dataset.tab;
+        pdTabBtns.forEach((b) => {
+          const active = b.dataset.tab === tabKey;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        pdTabPanels.forEach((panel) => {
+          const show = panel.dataset.panel === tabKey;
+          panel.classList.toggle('is-active', show);
+          panel.hidden = !show;
+        });
+      });
+    });
+  }
+
+  // Dynamic ?cat= category hydration on product-detail.html
+  if (document.body.classList.contains('product-detail-page')) {
+    const catalogData = {
+      'casual-shirts': {
+        crumb: "Men's Casual Shirts",
+        pill: "MEN'S CASUAL SHIRTS",
+        title: "Men's Casual Shirt",
+        lead: "A premium quality casual shirt crafted from breathable fabric for all-day comfort. Designed with a modern fit, it's perfect for casual outings, office wear, and everyday styling.",
+        fabric: '100% Cotton / Cotton Blend',
+        fit: 'Regular Fit',
+        sizes: 'S, M, L, XL, XXL, 3XL (Custom Sizes Available)',
+        color: 'As per requirement / Custom options',
+        moq: '100 Pieces (can be discussed)',
+        desc: "This men's casual shirt is made from high-quality fabric that offers breathability, softness, and a neat finish. With its regular fit and durable stitching, it is a reliable choice for casual and semi-formal wear, and can be customized as per your brand requirements.",
+        bullets: [
+          '100% cotton / cotton blend fabric',
+          'Soft, skin-friendly & breathable',
+          'Neat stitching & strong buttons',
+          'Regular fit for all-day comfort',
+          'Available in multiple colors, patterns & sizes',
+        ],
+        productName: "Men's Casual Shirts",
+        gallery: [
+          'assets/images/mens-shirts.jpg',
+          'assets/images/casual-blue-oxford.jpg',
+          'assets/images/casual-linen-shirt.jpg',
+          'assets/images/casual-folded-swatches.jpg',
+        ],
+      },
+      'denim-jeans': {
+        crumb: "Men's Denim Jeans",
+        pill: "MEN'S DENIM JEANS",
+        title: "Men's Denim Jeans",
+        lead: 'Engineered from durable cotton and stretch denim twill with precision enzyme washes, reinforced bar-tack stitching, and consistent international waist-to-inseam grading.',
+        fabric: '100% Cotton / Stretch Selvedge Denim',
+        fit: 'Slim, Regular & Straight Fit',
+        sizes: '28 to 40 Waist (Custom Grading Available)',
+        color: 'Indigo, Vintage Wash, Charcoal & Black',
+        moq: '100 Pieces (can be discussed)',
+        desc: 'Our men’s denim jeans combine rugged cotton twill strength with soft enzyme and stone-wash finishes tailored for wholesale retailers and private label brands.',
+        bullets: [
+          'Heavyweight 11–13.5 oz cotton & elastane denim',
+          'Custom enzyme, whiskering & vintage wash options',
+          'Brass/antique copper rivets & reinforced YKK hardware',
+          'Double-needle felled seams & bar-tack stress points',
+          'Custom leather patches, hangtags & sizing',
+        ],
+        productName: "Men's Denim Jeans",
+        gallery: [
+          'assets/images/mens-denim.jpg',
+          'assets/images/denim-charcoal-pocket.jpg',
+          'assets/images/denim-selvedge-fold.jpg',
+          'assets/images/about-sewing-craft.jpg',
+        ],
+      },
+      'formal-shirts': {
+        crumb: "Men's Formal Shirts",
+        pill: "MEN'S FORMAL SHIRTS",
+        title: "Men's Formal Shirt",
+        lead: 'Crisp executive dress shirts tailored from high-count combed cotton poplin and twill with fused structured collars, neat plackets, and wrinkle-resistant finishes.',
+        fabric: '100% Combed Cotton Poplin / Twill',
+        fit: 'Slim & Tailored Classic Fit',
+        sizes: 'S to 3XL / Collar 38–46 cm',
+        color: 'White, Sky Blue, Charcoal & Stripes',
+        moq: '100 Pieces (can be discussed)',
+        desc: 'Precision single-needle stitching and breathable high-density cotton weaves ensure crisp drape across corporate, formal retail, and hospitality uniform programs.',
+        bullets: [
+          'High-density 40s–60s combed cotton poplin & twill',
+          'Stiff fused collar & adjustable dual-button cuffs',
+          'Crisp pearlized buttons & box-pleat back yoke',
+          'Colorfast reactive dyeing & pre-shrunk control',
+          'Export shirt-board folding & individual polybags',
+        ],
+        productName: "Men's Formal Shirts",
+        gallery: [
+          'assets/images/formal-main.jpg',
+          'assets/images/formal-collar-closeup.jpg',
+          'assets/images/formal-white-shirt.jpg',
+          'assets/images/formal-folded-trio.jpg',
+        ],
+      },
+      'private-label': {
+        crumb: 'Customized Private Label Apparel',
+        pill: 'CUSTOMIZED PRIVATE LABEL',
+        title: 'Customized Private Label Apparel',
+        lead: 'Complete OEM & private label menswear manufacturing — custom woven brand labels, neck tapes, swing tags, engraved trims, and branded export packaging.',
+        fabric: 'Custom Mill-Dyed Cotton, Denim, Poplin & Twill',
+        fit: 'Brand-Specified Tailored Fit & Grading',
+        sizes: 'Custom International Size Specs (XS–4XL)',
+        color: 'Pantone Shade Matching & Yarn-Dyed Checks',
+        moq: '100 Pieces per style / color (OEM Ready)',
+        desc: 'Partner with our in-house pattern masters and compliance teams to launch or scale your private clothing label with custom trims, wash recipes, and retail-ready packaging.',
+        bullets: [
+          'Custom woven main labels, wash-care & size tabs',
+          'Bespoke hangtags, polybags & branded master cartons',
+          'Tech-pack sampling, fit approvals & Pantone lab dips',
+          'Multi-stage AQL quality inspection across all lines',
+          'Confidential OEM manufacturing & global export shipping',
+        ],
+        productName: 'Customized Private Label Apparel',
+        cardTagline: 'Custom woven labels, trims & tags',
+        gallery: [
+          'assets/images/private-label-swatches.jpg',
+          'assets/images/private-label-atelier.jpg',
+          'assets/images/why-spools.jpg',
+          'assets/images/about-sewing-craft.jpg',
+        ],
+      },
+      'bulk-wholesale': {
+        crumb: 'Bulk Wholesale Garments',
+        pill: 'BULK WHOLESALE & OEM',
+        title: 'Bulk Wholesale Garments',
+        lead: 'Factory-direct assorted wholesale runs and end-to-end OEM manufacturing across men’s denim jeans, casual shirts, formal dress shirts, and private label programs with AQL quality control.',
+        fabric: 'Cotton Twill, Poplin, Oxford & Denim',
+        fit: 'Regional & Global Retail Grading',
+        sizes: 'Full Size Ratios (S–4XL / 28–42)',
+        color: 'Assorted Packs or Custom Pantone Dyeing',
+        moq: '100 Pieces per style (Export container tiers available)',
+        desc: 'Direct textile sourcing, in-house stitching lines, customized packaging, and export documentation tailored for wholesalers, chain retailers, and importers worldwide.',
+        bullets: [
+          'Mixed-size wholesale ratio packs or custom runs',
+          'Custom woven labels, swing tags & branded cartons',
+          'Multi-stage fabric, stitching & finishing QC checks',
+          'Flexible production capacity for container exports',
+          'Dedicated wholesale pricing & trade desk support',
+        ],
+        productName: 'Bulk Wholesale Garments',
+        cardTagline: 'Export-ready factory assortments',
+        gallery: [
+          'assets/images/bulk-rack-main.jpg',
+          'assets/images/mens-denim.jpg',
+          'assets/images/hero-apparel.jpg',
+          'assets/images/casual-folded-swatches.jpg',
+        ],
+      },
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const rawCat = params.get('cat') || 'casual-shirts';
+    const catKey = catalogData[rawCat] ? rawCat : 'casual-shirts';
+    const data = catalogData[catKey];
+
+    document.title = `${data.title} | Product Categories | K&K INTERNATIONAL PRIVATE LIMITED`;
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.textContent = val;
+    };
+
+    setText('pd-breadcrumb-current', data.crumb);
+    setText('pd-category-pill', data.pill);
+    setText('pd-title', data.title);
+    setText('pd-lead', data.lead);
+    setText('pd-spec-fabric', data.fabric);
+    setText('pd-spec-fit', data.fit);
+    setText('pd-spec-sizes', data.sizes);
+    setText('pd-spec-color', data.color);
+    setText('pd-spec-moq', data.moq);
+    setText('pd-desc-text', data.desc);
+
+    const checkList = document.getElementById('pd-check-list');
+    if (checkList && Array.isArray(data.bullets)) {
+      checkList.innerHTML = '';
+      data.bullets.forEach((b) => {
+        const li = document.createElement('li');
+        const circle = document.createElement('span');
+        circle.className = 'pd-check-circle';
+        circle.setAttribute('aria-hidden', 'true');
+        circle.innerHTML = '&#10003;';
+        const txt = document.createElement('span');
+        txt.textContent = b;
+        li.append(circle, txt);
+        checkList.appendChild(li);
+      });
+    }
+
+    if (pdMainImg && data.gallery && data.gallery.length) {
+      pdMainImg.src = data.gallery[0];
+      pdMainImg.alt = data.title;
+      pdThumbs.forEach((btn, i) => {
+        const src = data.gallery[i] || data.gallery[0];
+        btn.dataset.src = src;
+        btn.classList.toggle('is-active', i === 0);
+        const im = btn.querySelector('img');
+        if (im) im.src = src;
+      });
+      const c1 = document.getElementById('pd-collage-1');
+      const c2 = document.getElementById('pd-collage-2');
+      const c3 = document.getElementById('pd-collage-3');
+      if (c1) c1.src = data.gallery[1] || data.gallery[0];
+      if (c2) c2.src = data.gallery[3] || data.gallery[2] || data.gallery[0];
+      if (c3) c3.src = data.gallery[2] || data.gallery[0];
+    }
+
+    // Dynamically render the other 4 official product categories in Related Products
+    const relGrid = document.querySelector('.pd-related-grid');
+    if (relGrid) {
+      const relatedMeta = {
+        'denim-jeans': { img: 'assets/images/mens-denim.jpg', desc: 'Selvedge, stretch & enzyme-washed fits' },
+        'casual-shirts': { img: 'assets/images/cat-casual.jpg', desc: 'Oxford, linen & yarn-dyed checks' },
+        'formal-shirts': { img: 'assets/images/cat-formal.jpg', desc: 'Crisp cotton poplin & executive tailoring' },
+        'private-label': { img: 'assets/images/cat-privatelabel.jpg', desc: 'Custom woven labels, trims & tags' },
+        'bulk-wholesale': { img: 'assets/images/cat-bulk.jpg', desc: 'Export-ready factory assortments' },
+      };
+      const others = Object.keys(relatedMeta).filter((k) => k !== catKey).slice(0, 4);
+      relGrid.innerHTML = '';
+      others.forEach((k, idx) => {
+        const item = catalogData[k];
+        const meta = relatedMeta[k];
+        const num = String(idx + 1).padStart(2, '0');
+        const card = document.createElement('a');
+        card.href = `product-detail.html?cat=${k}`;
+        card.className = 'cat-lux-card pd-rel-lux';
+        card.innerHTML = `
+          <div class="cat-lux-media pd-rel-lux-media">
+            <span class="cat-lux-num">${num}</span>
+            <img src="${meta.img}" alt="${item.productName}" class="cat-lux-img cat-lux-img-center" />
+          </div>
+          <div class="cat-lux-body pd-rel-lux-body">
+            <h3>${item.productName}</h3>
+            <p>${meta.desc}</p>
+            <span class="cat-lux-cta">
+              <span>View Details</span>
+              <span class="cat-lux-arrow" aria-hidden="true">&rarr;</span>
+            </span>
+          </div>
+        `;
+        relGrid.appendChild(card);
+      });
+    }
+
+    const pdQuoteBtn = document.getElementById('pd-quote-btn');
+    if (pdQuoteBtn) pdQuoteBtn.dataset.product = data.productName;
+    const pdWaBtn = document.getElementById('pd-wa-btn');
+    if (pdWaBtn) {
+      pdWaBtn.href = `https://wa.me/917567405111?text=${encodeURIComponent(
+        `Hello K&K International, I would like an enquiry for ${data.productName}.`
+      )}`;
+    }
   }
 });
