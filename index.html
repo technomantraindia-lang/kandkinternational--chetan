@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=145" />
+  <link rel="stylesheet" href="styles.css?v=181" />
 </head>
 
 <body>
@@ -145,15 +145,33 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Mobile Navigation">
-        <a href="#top" class="mobile-nav-link">Home</a>
-        <a href="about.html" class="mobile-nav-link">About Us</a>
-        <a href="products.html" class="mobile-nav-link">Products</a>
-        <a href="manufacturing.html" class="mobile-nav-link">Manufacturing</a>
-        <a href="contact.html" class="mobile-nav-link">Contact</a>
+        <a href="#top" class="mobile-nav-link active"><span>Home</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="about.html" class="mobile-nav-link"><span>About Us</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
+        <div class="mobile-nav-group">
+          <button type="button" class="mobile-nav-link mobile-dropdown-toggle" aria-expanded="false">
+            <span>Products</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="mobile-submenu" hidden>
+            <a href="products.html" class="mobile-sublink mobile-sublink-all"><span>All Product Categories</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="product-detail.html?cat=denim-jeans" class="mobile-sublink">Men's Denim Jeans</a>
+            <a href="product-detail.html?cat=casual-shirts" class="mobile-sublink">Men's Casual Shirts</a>
+            <a href="product-detail.html?cat=formal-shirts" class="mobile-sublink">Men's Formal Shirts</a>
+            <a href="product-detail.html?cat=private-label" class="mobile-sublink">Customized Private Label Apparel</a>
+            <a href="product-detail.html?cat=bulk-wholesale" class="mobile-sublink">Bulk Wholesale Garments</a>
+          </div>
+        </div>
+        <a href="manufacturing.html" class="mobile-nav-link"><span>Manufacturing</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="contact.html" class="mobile-nav-link"><span>Contact</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
       </nav>
       <div class="mobile-drawer-contact">
-        <a href="tel:+917567405111" class="btn btn-outline btn-full">Call 7567405111</a>
-        <a href="#enquiry" class="btn btn-primary btn-full" data-open-enquiry>Request a Quote &rarr;</a>
+        <a href="#enquiry" class="mobile-drawer-quote" data-open-enquiry>
+          <span>Request a Quote</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </div>
   </header>
@@ -695,7 +713,7 @@
               <h3>Fabric Selection</h3>
               <p>Sourcing high-quality and comfortable fabrics tailored for premium men's apparel.</p>
               <span class="mfg-card-rule" aria-hidden="true"></span>
-              <a href="#contact" class="mfg-view-btn quote-trigger" data-product="Bulk Wholesale Garments">
+              <a href="manufacturing.html" class="mfg-view-btn">
                 <span>VIEW PROCESS</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   aria-hidden="true">
@@ -716,7 +734,7 @@
               <h3>Cutting &amp; Patterning</h3>
               <p>Precision cutting with advanced patterning for accurate fit and consistency.</p>
               <span class="mfg-card-rule" aria-hidden="true"></span>
-              <a href="#contact" class="mfg-view-btn quote-trigger" data-product="Customized Private Label Apparel">
+              <a href="manufacturing.html" class="mfg-view-btn">
                 <span>VIEW PROCESS</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   aria-hidden="true">
@@ -738,7 +756,7 @@
               <h3>Stitching &amp; Production</h3>
               <p>Skilled craftsmanship and modern machinery for superior stitching and strength.</p>
               <span class="mfg-card-rule" aria-hidden="true"></span>
-              <a href="#contact" class="mfg-view-btn quote-trigger" data-product="Men's Denim Jeans">
+              <a href="manufacturing.html" class="mfg-view-btn">
                 <span>VIEW PROCESS</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   aria-hidden="true">
@@ -760,7 +778,7 @@
               <h3>Finishing &amp; Packaging</h3>
               <p>Detailing, quality checks and secure packaging for a ready-to-ship export product.</p>
               <span class="mfg-card-rule" aria-hidden="true"></span>
-              <a href="#contact" class="mfg-view-btn quote-trigger" data-product="Bulk Wholesale Garments">
+              <a href="manufacturing.html" class="mfg-view-btn">
                 <span>VIEW PROCESS</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   aria-hidden="true">
@@ -1882,7 +1900,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=145"></script>
+  <script src="script.js?v=181"></script>
 </body>
 
 </html>

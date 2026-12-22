@@ -134,21 +134,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Mobile navigation drawer
+  // Mobile navigation drawer + Products dropdown submenu
   if (mobileToggle && mobileDrawer) {
+    const mobileSubToggle = mobileDrawer.querySelector('.mobile-dropdown-toggle');
+    const mobileSubmenu = mobileDrawer.querySelector('.mobile-submenu');
+
     const closeDrawer = () => {
       mobileDrawer.hidden = true;
       mobileToggle.setAttribute('aria-expanded', 'false');
+      if (mobileSubmenu && mobileSubToggle) {
+        mobileSubmenu.hidden = true;
+        mobileSubToggle.classList.remove('is-open');
+        mobileSubToggle.setAttribute('aria-expanded', 'false');
+      }
     };
 
-    mobileToggle.addEventListener('click', () => {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = !mobileDrawer.hidden;
-      mobileDrawer.hidden = isOpen;
-      mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        mobileDrawer.hidden = false;
+        mobileToggle.setAttribute('aria-expanded', 'true');
+      }
     });
+
+    if (mobileSubToggle && mobileSubmenu) {
+      mobileSubToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !mobileSubmenu.hidden;
+        mobileSubmenu.hidden = isOpen;
+        mobileSubToggle.classList.toggle('is-open', !isOpen);
+        mobileSubToggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
 
     mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeDrawer);
+    });
+
+    // Close mobile menu when clicking anywhere outside the header/drawer
+    document.addEventListener('click', (e) => {
+      if (!mobileDrawer.hidden && !e.target.closest('.site-header')) {
+        closeDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.hidden) {
+        closeDrawer();
+      }
     });
   }
 
@@ -354,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.addEventListener('focus', () => setActiveMfgCard(i));
       card.addEventListener('click', (event) => {
         if (!event.target.closest('a')) {
-          setActiveMfgCard(i);
+          window.location.href = 'manufacturing.html';
         }
       });
     });

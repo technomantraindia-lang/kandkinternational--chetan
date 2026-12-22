@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=149" />
+  <link rel="stylesheet" href="styles.css?v=162" />
 </head>
 
 <body class="about-page">
@@ -145,15 +145,33 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Mobile Navigation">
-        <a href="index.html" class="mobile-nav-link">Home</a>
-        <a href="about.html" class="mobile-nav-link">About Us</a>
-        <a href="products.html" class="mobile-nav-link">Products</a>
-        <a href="manufacturing.html" class="mobile-nav-link">Manufacturing</a>
-        <a href="contact.html" class="mobile-nav-link">Contact</a>
+        <a href="index.html" class="mobile-nav-link"><span>Home</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="about.html" class="mobile-nav-link active"><span>About Us</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
+        <div class="mobile-nav-group">
+          <button type="button" class="mobile-nav-link mobile-dropdown-toggle" aria-expanded="false">
+            <span>Products</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="mobile-submenu" hidden>
+            <a href="products.html" class="mobile-sublink mobile-sublink-all"><span>All Product Categories</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="product-detail.html?cat=denim-jeans" class="mobile-sublink">Men's Denim Jeans</a>
+            <a href="product-detail.html?cat=casual-shirts" class="mobile-sublink">Men's Casual Shirts</a>
+            <a href="product-detail.html?cat=formal-shirts" class="mobile-sublink">Men's Formal Shirts</a>
+            <a href="product-detail.html?cat=private-label" class="mobile-sublink">Customized Private Label Apparel</a>
+            <a href="product-detail.html?cat=bulk-wholesale" class="mobile-sublink">Bulk Wholesale Garments</a>
+          </div>
+        </div>
+        <a href="manufacturing.html" class="mobile-nav-link"><span>Manufacturing</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="contact.html" class="mobile-nav-link"><span>Contact</span><span class="mobile-nav-arrow" aria-hidden="true">&rarr;</span></a>
       </nav>
       <div class="mobile-drawer-contact">
-        <a href="tel:+917567405111" class="btn btn-outline btn-full">Call 7567405111</a>
-        <a href="#enquiry" class="btn btn-primary btn-full" data-open-enquiry>Request a Quote &rarr;</a>
+        <a href="#enquiry" class="mobile-drawer-quote" data-open-enquiry>
+          <span>Request a Quote</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </div>
   </header>
@@ -206,7 +224,7 @@
             </div>
 
             <h2 class="ab-company-heading">
-              K&amp;K International Private Limited
+              K&amp;K International <span class="ab-gold-word">Private Limited</span>
             </h2>
 
             <p class="ab-company-desc">
@@ -275,10 +293,10 @@
       <div class="ab-container">
         <div class="ab-mv-grid">
           <!-- Mission Card (Midnight Navy) -->
-          <div class="ab-mv-card ab-mv-mission reveal">
+          <div class="ab-mv-card ab-mv-mission">
             <div class="ab-mv-head">
               <span class="ab-mv-icon" aria-hidden="true">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F4C338" stroke-width="1.75"
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4C338" stroke-width="1.85"
                   stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9.5" />
                   <circle cx="12" cy="12" r="5.5" />
@@ -286,29 +304,43 @@
                   <path d="m15.5 8.5 5-5M17.5 3.5h3v3" />
                 </svg>
               </span>
-              <h3>Our Mission</h3>
+              <div>
+                <span class="ab-mv-kicker">01 &middot; PURPOSE</span>
+                <h3>Our <span class="ab-gold-word">Mission</span></h3>
+              </div>
             </div>
             <p>
               To manufacture and deliver high-quality men's apparel through innovation, quality control and long-term
               partnerships.
             </p>
+            <div class="ab-mv-foot">
+              <span class="ab-mv-bar" aria-hidden="true"></span>
+              <span>Quality &middot; Innovation &middot; Partnerships</span>
+            </div>
           </div>
 
           <!-- Vision Card (Pure White) -->
-          <div class="ab-mv-card ab-mv-vision reveal" data-delay="90">
+          <div class="ab-mv-card ab-mv-vision">
             <div class="ab-mv-head">
               <span class="ab-mv-icon" aria-hidden="true">
-                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#E0A11B" stroke-width="1.75"
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4C338" stroke-width="1.85"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" />
                   <circle cx="12" cy="12" r="3.2" />
                 </svg>
               </span>
-              <h3>Our <span class="ab-gold-word">Vision</span></h3>
+              <div>
+                <span class="ab-mv-kicker">02 &middot; OUTLOOK</span>
+                <h3>Our <span class="ab-gold-word">Vision</span></h3>
+              </div>
             </div>
             <p>
               To be a globally recognized apparel export brand known for quality, reliability and sustainable growth.
             </p>
+            <div class="ab-mv-foot">
+              <span class="ab-mv-bar" aria-hidden="true"></span>
+              <span>Reliability &middot; Global Export &middot; Growth</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1113,7 +1145,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=149"></script>
+  <script src="script.js?v=162"></script>
 </body>
 
 </html>
