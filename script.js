@@ -1015,4 +1015,74 @@ document.addEventListener('DOMContentLoaded', () => {
       )}`;
     }
   }
+
+  // About Page — Inside Our Company Interactive Bento Tabs
+  const companyBento = document.getElementById('ab-company-bento');
+  const companyTabs = document.querySelectorAll('[data-company-tab]');
+  if (companyBento && companyTabs.length) {
+    const companyGalleryMap = {
+      facility: [
+        { src: 'assets/images/mfg-factory-floor.jpg', alt: 'K&K International high-capacity garment manufacturing floor and stitching lines' },
+        { src: 'assets/images/mf-proc-pattern.jpg', alt: 'Pattern drafting and technical garment grading workspace' },
+        { src: 'assets/images/about-sewing-craft.jpg', alt: 'Precision single-needle stitching and garment inspection' },
+        { src: 'assets/images/bulk-rack-main.jpg', alt: 'Finished tailored menswear dress shirts hanging on export racks' },
+        { src: 'assets/images/mfg-packaging.jpg', alt: 'Branded garment tagging and export-ready finishing desk' },
+      ],
+      production: [
+        { src: 'assets/images/about-sewing-craft.jpg', alt: 'Industrial sewing workstation producing heavy menswear apparel' },
+        { src: 'assets/images/mfg-stitching.jpg', alt: 'Operator guiding denim seams on industrial lockstitch machine' },
+        { src: 'assets/images/mfg-cutting.jpg', alt: 'Automated rotary fabric cutting table for accurate panels' },
+        { src: 'assets/images/mfg-factory-floor.jpg', alt: 'Full-scale apparel stitching production floor in operation' },
+        { src: 'assets/images/mf-proc-fabric.jpg', alt: 'Premium indigo denim and woven fabric rolls staged for cutting' },
+      ],
+      quality: [
+        { src: 'assets/images/mf-proc-qc.jpg', alt: 'Dedicated quality assurance team inspecting garment stitching and measurements' },
+        { src: 'assets/images/private-label-swatches.jpg', alt: 'Fabric shade band and woven trim color matching' },
+        { src: 'assets/images/formal-collar-closeup.jpg', alt: 'Structured crisp collar and placket stitching inspection' },
+        { src: 'assets/images/denim-charcoal-pocket.jpg', alt: 'Heavyweight denim rivet, bar-tack and wash inspection' },
+        { src: 'assets/images/casual-folded-swatches.jpg', alt: 'Pre-shrunk cotton shirting fabric quality testing' },
+      ],
+      packing: [
+        { src: 'assets/images/mfg-packaging.jpg', alt: 'Custom K&K hangtag finishing and retail folding station' },
+        { src: 'assets/images/formal-folded-trio.jpg', alt: 'Neatly pressed formal shirts packed in assortments' },
+        { src: 'assets/images/bulk-rack-main.jpg', alt: 'Steam-pressed shirts prepared for bulk poly-bag packing' },
+        { src: 'assets/images/denim-selvedge-fold.jpg', alt: 'Stacked wholesale denim jeans ready for ratio carton packing' },
+        { src: 'assets/images/mens-shirts.jpg', alt: 'Color-sorted men shirts staged for international shipment' },
+      ],
+      team: [
+        { src: 'assets/images/mfg-factory-floor.jpg', alt: 'Skilled K&K International production operators and supervisors on the floor' },
+        { src: 'assets/images/mf-proc-qc.jpg', alt: 'Technical garment merchandisers and QA leads reviewing bulk runs' },
+        { src: 'assets/images/mf-proc-pattern.jpg', alt: 'Master pattern makers preparing graded size specifications' },
+        { src: 'assets/images/about-sewing-craft.jpg', alt: 'Experienced tailoring specialists handling precision stitching' },
+        { src: 'assets/images/mfg-stitching.jpg', alt: 'Dedicated assembly line craftsmen focused on seam consistency' },
+      ],
+    };
+
+    const bentoImgs = companyBento.querySelectorAll('img');
+    companyTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-company-tab');
+        const list = companyGalleryMap[key];
+        if (!list) return;
+
+        companyTabs.forEach((btn) => {
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+
+        companyBento.classList.add('is-switching');
+        setTimeout(() => {
+          bentoImgs.forEach((imgEl, i) => {
+            if (list[i]) {
+              imgEl.src = list[i].src;
+              imgEl.alt = list[i].alt;
+            }
+          });
+          companyBento.classList.remove('is-switching');
+        }, 140);
+      });
+    });
+  }
 });
