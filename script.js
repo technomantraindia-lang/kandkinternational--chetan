@@ -1040,6 +1040,51 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         relGrid.appendChild(card);
       });
+
+      const relCircles = document.querySelectorAll('.pd-related-arrows .pd-rel-circle');
+      const getRelStep = () => {
+        const firstCard = relGrid.querySelector('.pd-rel-lux');
+        return firstCard ? firstCard.getBoundingClientRect().width + 14 : 260;
+      };
+      const scrollRelatedBy = (dir) => {
+        const maxScroll = relGrid.scrollWidth - relGrid.clientWidth;
+        if (maxScroll <= 4) return;
+        const step = getRelStep();
+        if (dir > 0 && relGrid.scrollLeft >= maxScroll - 8) {
+          relGrid.scrollTo({ left: 0, behavior: 'smooth' });
+        } else if (dir < 0 && relGrid.scrollLeft <= 8) {
+          relGrid.scrollTo({ left: maxScroll, behavior: 'smooth' });
+        } else {
+          relGrid.scrollBy({ left: dir * step, behavior: 'smooth' });
+        }
+      };
+
+      if (relCircles.length >= 2) {
+        relCircles[0].addEventListener('click', () => scrollRelatedBy(-1));
+        relCircles[1].addEventListener('click', () => scrollRelatedBy(1));
+      }
+
+      let relAutoTimer = null;
+      const startRelAuto = () => {
+        if (relAutoTimer) clearInterval(relAutoTimer);
+        relAutoTimer = setInterval(() => {
+          if (relGrid.scrollWidth > relGrid.clientWidth + 10) {
+            scrollRelatedBy(1);
+          }
+        }, 3000);
+      };
+      const stopRelAuto = () => {
+        if (relAutoTimer) {
+          clearInterval(relAutoTimer);
+          relAutoTimer = null;
+        }
+      };
+
+      startRelAuto();
+      relGrid.addEventListener('touchstart', stopRelAuto, { passive: true });
+      relGrid.addEventListener('touchend', startRelAuto, { passive: true });
+      relGrid.addEventListener('mouseenter', stopRelAuto);
+      relGrid.addEventListener('mouseleave', startRelAuto);
     }
 
     const pdQuoteBtn = document.getElementById('pd-quote-btn');
