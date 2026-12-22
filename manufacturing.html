@@ -12,7 +12,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=125" />
+  <link rel="stylesheet" href="styles.css?v=143" />
+  <link rel="stylesheet" href="styles.css?v=144" />
 </head>
 
 <body class="manufacturing-page">
@@ -71,7 +72,6 @@
         </div>
       </div>
     </div>
-    <div class="top-bar-corner-accent" aria-hidden="true"></div>
   </div>
 
   <!-- Main Header -->
@@ -111,10 +111,14 @@
           </a>
           <div class="nav-dropdown-menu" role="menu">
             <a href="product-detail.html?cat=denim-jeans" class="dropdown-item" role="menuitem">Men's Denim Jeans</a>
-            <a href="product-detail.html?cat=casual-shirts" class="dropdown-item" role="menuitem">Men's Casual Shirts</a>
-            <a href="product-detail.html?cat=formal-shirts" class="dropdown-item" role="menuitem">Men's Formal Shirts</a>
-            <a href="product-detail.html?cat=private-label" class="dropdown-item" role="menuitem">Customized Private Label Apparel</a>
-            <a href="product-detail.html?cat=bulk-wholesale" class="dropdown-item" role="menuitem">Bulk Wholesale Garments</a>
+            <a href="product-detail.html?cat=casual-shirts" class="dropdown-item" role="menuitem">Men's Casual
+              Shirts</a>
+            <a href="product-detail.html?cat=formal-shirts" class="dropdown-item" role="menuitem">Men's Formal
+              Shirts</a>
+            <a href="product-detail.html?cat=private-label" class="dropdown-item" role="menuitem">Customized Private
+              Label Apparel</a>
+            <a href="product-detail.html?cat=bulk-wholesale" class="dropdown-item" role="menuitem">Bulk Wholesale
+              Garments</a>
           </div>
         </div>
         <a href="manufacturing.html" class="nav-link active">Manufacturing</a>
@@ -123,13 +127,14 @@
 
       <div class="header-actions">
         <a href="#enquiry" class="btn-header-quote" data-open-enquiry>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <path d="M14 2v6h6" />
+            <polygon points="14 2 20 8 14 8" fill="#FFB200" stroke="#FFB200" />
             <path d="M9 13h6" />
             <path d="M9 17h4" />
           </svg>
+          <span class="btn-quote-sep" aria-hidden="true"></span>
           <span>Request a Quote</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -159,39 +164,17 @@
   </header>
 
   <main id="top">
-    <!-- Section 1: Manufacturing Hero Banner with Curved Navy & Gold Overlay -->
-    <section class="mf-hero-banner">
-      <img src="assets/images/about-sewing-craft.jpg"
-        alt="Industrial precision stitching machine crafting heavyweight men's denim fabric"
-        class="mf-hero-img" loading="eager" />
-      <svg class="mf-hero-wave" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="mfHeroNavyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#051733" />
-            <stop offset="65%" stop-color="#0A2958" />
-            <stop offset="100%" stop-color="#0D316A" />
-          </linearGradient>
-          <linearGradient id="mfHeroGoldRim" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#D99416" />
-            <stop offset="50%" stop-color="#FCE07E" />
-            <stop offset="100%" stop-color="#E5A922" />
-          </linearGradient>
-        </defs>
-        <path d="M0,0 L840,0 C745,145 710,255 605,360 L0,360 Z" fill="url(#mfHeroNavyGrad)" />
-        <path d="M840,0 C745,145 710,255 605,360" fill="none" stroke="url(#mfHeroGoldRim)" stroke-width="10" />
-      </svg>
-
+    <!-- Manufacturing Hero Banner (Matches Contact / About / Products Banner) -->
+    <section class="cp-hero-banner">
+      <img src="assets/images/bannera.png"
+        alt="K&K International tailored menswear dress shirts and royal navy textile manufacturing" class="cp-hero-img"
+        loading="eager" />
+      <div class="cp-hero-scrim" aria-hidden="true"></div>
       <div class="cp-hero-container">
-        <div class="mf-hero-content">
-          <div class="mf-hero-kicker">
-            <span class="mf-hero-dash" aria-hidden="true"></span>
-            <span>OUR MANUFACTURING</span>
-          </div>
-          <h1 class="mf-hero-title">
-            Precision in<br />
-            <span class="ab-hero-gold">Apparel Manufacturing</span>
-          </h1>
-          <p class="mf-hero-lead">
+        <div class="cp-hero-content">
+          <h1 class="cp-hero-title">Apparel <span class="ab-hero-gold">Manufacturing</span></h1>
+          <span class="cp-hero-bar" aria-hidden="true"></span>
+          <p class="cp-hero-lead">
             A fully integrated, quality-driven manufacturing setup delivering premium men's apparel for domestic and
             global markets.
           </p>
@@ -204,28 +187,33 @@
       <div class="ab-container">
         <div class="ab-who-grid">
           <!-- Left Layered Visual Collage -->
-          <div class="ab-collage reveal">
-            <div class="ab-gold-frame" aria-hidden="true"></div>
-            <div class="ab-gold-corner-bl" aria-hidden="true"></div>
+          <div class="ab-photo-stage reveal">
+            <div class="ab-frame-gold-tr" aria-hidden="true"></div>
+            <div class="ab-frame-gold-bl" aria-hidden="true"></div>
 
-            <div class="ab-main-photo-wrap">
-              <img src="assets/images/private-label-atelier.jpg"
-                alt="K&K International skilled apparel pattern & production inspection team"
+            <div class="ab-main-photo-wrap mf-main-photo-wrap">
+              <img src="assets/images/mfg-factory-floor.jpg"
+                alt="K&K International modern wide-angle garment manufacturing floor with industrial sewing lines"
                 class="ab-main-photo" />
+              <span class="mf-stage-badge">
+                <span class="pd-media-dot" aria-hidden="true"></span>
+                <span>INTEGRATED PRODUCTION LINES</span>
+              </span>
             </div>
 
-            <div class="ab-inset-photo-wrap">
+            <div class="ab-inset-photo-wrap mf-inset-photo-wrap">
               <img src="assets/images/about-sewing-craft.jpg"
                 alt="High-speed industrial stitching machine needle crafting indigo denim seam"
-                class="ab-inset-photo" />
+                class="ab-inset-photo mf-inset-photo" />
             </div>
           </div>
 
           <!-- Right Facility Narrative & 5-Icon Tile Grid -->
           <div class="ab-who-copy reveal" data-delay="90">
-            <div class="ab-kicker-row">
+            <div class="mf-kicker-row">
               <span class="ab-kicker-dash" aria-hidden="true"></span>
               <span>OUR FACILITY</span>
+              <span class="ab-kicker-dash" aria-hidden="true"></span>
             </div>
 
             <h2 class="ab-company-heading">
@@ -241,19 +229,22 @@
             <div class="mf-facility-pillars">
               <div class="mf-pillar-card">
                 <span class="mf-pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.8"
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                     stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3" />
                     <path
                       d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                   </svg>
                 </span>
-                <strong>Advanced Machinery</strong>
+                <div class="mf-pillar-copy">
+                  <strong>Advanced Machinery</strong>
+                  <span>Modern stitching &amp; pressing</span>
+                </div>
               </div>
 
               <div class="mf-pillar-card">
                 <span class="mf-pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.8"
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
@@ -261,42 +252,56 @@
                     <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                   </svg>
                 </span>
-                <strong>Skilled Workforce</strong>
+                <div class="mf-pillar-copy">
+                  <strong>Skilled Workforce</strong>
+                  <span>Experienced tailoring teams</span>
+                </div>
               </div>
 
               <div class="mf-pillar-card">
                 <span class="mf-pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.8"
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     <path d="m9 12 2 2 4-4" />
                   </svg>
                 </span>
-                <strong>Quality Control</strong>
+                <div class="mf-pillar-copy">
+                  <strong>Quality Control</strong>
+                  <span>Multi-stage inline checks</span>
+                </div>
               </div>
 
               <div class="mf-pillar-card">
                 <span class="mf-pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.8"
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                     stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="12 2 2 7 12 12 22 7 12 2" />
                     <polyline points="2 12 12 17 22 12" />
                     <polyline points="2 17 12 22 22 17" />
                   </svg>
                 </span>
-                <strong>Bulk Production</strong>
+                <div class="mf-pillar-copy">
+                  <strong>Bulk Production</strong>
+                  <span>Scalable high-volume runs</span>
+                </div>
               </div>
 
-              <div class="mf-pillar-card">
-                <span class="mf-pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.8"
+              <div class="mf-pillar-card mf-pillar-wide">
+                <span class="mf-pillar-icon mf-pillar-icon-gold" aria-hidden="true">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                     stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="9.5" />
                     <path d="M2.5 12h19" />
-                    <path d="M12 2.5a15.3 15.3 0 0 1 4 9.5 15.3 15.3 0 0 1-4 9.5 15.3 15.3 0 0 1-4-9.5 15.3 15.3 0 0 1 4-9.5Z" />
+                    <path
+                      d="M12 2.5a15.3 15.3 0 0 1 4 9.5 15.3 15.3 0 0 1-4 9.5 15.3 15.3 0 0 1-4-9.5 15.3 15.3 0 0 1 4-9.5Z" />
                   </svg>
                 </span>
-                <strong>Export Capability</strong>
+                <div class="mf-pillar-copy">
+                  <strong>Global Export Capability</strong>
+                  <span>Export-compliant finishing, ratio packing &amp; international dispatch</span>
+                </div>
+                <span class="mf-pillar-tag">AQL 2.5 Ready</span>
               </div>
             </div>
           </div>
@@ -304,13 +309,8 @@
       </div>
     </section>
 
-    <!-- Section 3: Our Process — 6-Stage Horizontal Stepper -->
+    <!-- Section 3: Our Process — 6 Slanted Navy-Wave Stage Boxes -->
     <section class="mf-process-section">
-      <svg class="ab-mv-waves" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-40,70 C360,15 780,145 1480,35 L1480,280 L-40,280 Z" fill="rgba(232, 240, 250, 0.55)" />
-        <path d="M-40,185 C420,120 960,245 1480,130 L1480,280 L-40,280 Z" fill="rgba(239, 245, 253, 0.72)" />
-      </svg>
-
       <div class="ab-container">
         <div class="mf-process-header reveal">
           <div class="ab-kicker-center">
@@ -321,98 +321,177 @@
           <h2 class="ab-strengths-title">
             Our Manufacturing <span class="ab-gold-word">Process</span>
           </h2>
+          <p class="mf-process-subtitle">
+            A streamlined production process that ensures superior quality, consistent fit and on-time delivery.
+          </p>
         </div>
 
-        <div class="mf-process-track reveal" data-delay="80">
-          <!-- Step 1 -->
-          <div class="mf-process-step">
-            <div class="mf-step-circle">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.7"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 4h11a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6" />
-                <ellipse cx="6" cy="12" rx="3" ry="8" />
-                <ellipse cx="6" cy="12" rx="1.1" ry="3.2" fill="#E5A922" stroke="none" />
-              </svg>
+        <div class="mf-proc-stage reveal" data-delay="80">
+          <div class="mf-proc-grid">
+            <!-- Step 1: Fabric Sourcing -->
+            <div class="mf-proc-item">
+              <article class="mf-proc-box">
+                <span class="mf-proc-gold-rim" aria-hidden="true"></span>
+                <div class="mf-proc-frame">
+                  <img src="assets/images/mf-proc-fabric.jpg"
+                    alt="Stacked indigo denim and sky-blue combed cotton fabric rolls" class="mf-proc-photo" />
+                  <svg class="mf-proc-wave" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="mfWaveNavy" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#061D42" />
+                        <stop offset="100%" stop-color="#0C2E63" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,48 C68,66 155,8 240,22 L240,120 L0,120 Z" fill="url(#mfWaveNavy)" />
+                  </svg>
+                </div>
+                <div class="mf-proc-content">
+                  <div class="mf-proc-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 4h11a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6" />
+                      <ellipse cx="6" cy="12" rx="3" ry="8" />
+                      <ellipse cx="6" cy="12" rx="1.1" ry="3.2" fill="#E5A922" stroke="none" />
+                    </svg>
+                  </div>
+                  <h3>Fabric<br />Sourcing</h3>
+                </div>
+              </article>
+              <span class="mf-proc-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <strong>Fabric<br />Sourcing</strong>
-          </div>
 
-          <span class="mf-step-connector" aria-hidden="true"><span></span></span>
-
-          <!-- Step 2 -->
-          <div class="mf-process-step">
-            <div class="mf-step-circle">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.7"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15.5 3.5 12 6 8.5 3.5 4 6l-1 4 3 1v9.5h12V11l3-1-1-4-4.5-2.5Z" />
-                <path d="M12 6v14" />
-                <path d="M9.5 10.5h5" stroke="#E5A922" />
-              </svg>
+            <!-- Step 2: Pattern Making -->
+            <div class="mf-proc-item">
+              <article class="mf-proc-box">
+                <span class="mf-proc-gold-rim" aria-hidden="true"></span>
+                <div class="mf-proc-frame">
+                  <img src="assets/images/mf-proc-pattern.jpg"
+                    alt="Technical shirt pattern sketches with measuring tape and ruler" class="mf-proc-photo" />
+                  <svg class="mf-proc-wave" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,48 C68,66 155,8 240,22 L240,120 L0,120 Z" fill="url(#mfWaveNavy)" />
+                  </svg>
+                </div>
+                <div class="mf-proc-content">
+                  <div class="mf-proc-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15.5 3.5 12 6 8.5 3.5 4 6l-1 4 3 1v9.5h12V11l3-1-1-4-4.5-2.5Z" />
+                      <path d="M12 6v14" />
+                      <path d="M9.5 10.5h5" stroke="#E5A922" />
+                    </svg>
+                  </div>
+                  <h3>Pattern<br />Making</h3>
+                </div>
+              </article>
+              <span class="mf-proc-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <strong>Pattern<br />Making</strong>
-          </div>
 
-          <span class="mf-step-connector" aria-hidden="true"><span></span></span>
-
-          <!-- Step 3 -->
-          <div class="mf-process-step">
-            <div class="mf-step-circle">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.7"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="6" cy="6" r="3" />
-                <circle cx="6" cy="18" r="3" />
-                <path d="M20 4 8.12 15.88" />
-                <path d="M14.47 14.48 20 20" />
-                <path d="M8.12 8.12 12 12" />
-              </svg>
+            <!-- Step 3: Cutting -->
+            <div class="mf-proc-item">
+              <article class="mf-proc-box">
+                <span class="mf-proc-gold-rim" aria-hidden="true"></span>
+                <div class="mf-proc-frame">
+                  <img src="assets/images/mfg-cutting.jpg" alt="Gloved operator cutting marked indigo fabric pattern"
+                    class="mf-proc-photo" />
+                  <svg class="mf-proc-wave" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,48 C68,66 155,8 240,22 L240,120 L0,120 Z" fill="url(#mfWaveNavy)" />
+                  </svg>
+                </div>
+                <div class="mf-proc-content">
+                  <div class="mf-proc-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="6" cy="6" r="3" />
+                      <circle cx="6" cy="18" r="3" />
+                      <path d="M20 4 8.12 15.88" />
+                      <path d="M14.47 14.48 20 20" />
+                      <path d="M8.12 8.12 12 12" />
+                    </svg>
+                  </div>
+                  <h3>Cutting</h3>
+                </div>
+              </article>
+              <span class="mf-proc-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <strong>Cutting</strong>
-          </div>
 
-          <span class="mf-step-connector" aria-hidden="true"><span></span></span>
-
-          <!-- Step 4 -->
-          <div class="mf-process-step">
-            <div class="mf-step-circle">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.7"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 19h18" />
-                <path d="M6 19V7h9a3 3 0 0 1 3 3v3h-5" />
-                <path d="M8 13v3" stroke="#E5A922" />
-                <rect x="7" y="4" width="4" height="3" rx="0.8" />
-              </svg>
+            <!-- Step 4: Stitching & Assembly -->
+            <div class="mf-proc-item">
+              <article class="mf-proc-box">
+                <span class="mf-proc-gold-rim" aria-hidden="true"></span>
+                <div class="mf-proc-frame">
+                  <img src="assets/images/about-sewing-craft.jpg"
+                    alt="Industrial stitching needle assembling denim seams" class="mf-proc-photo" />
+                  <svg class="mf-proc-wave" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,48 C68,66 155,8 240,22 L240,120 L0,120 Z" fill="url(#mfWaveNavy)" />
+                  </svg>
+                </div>
+                <div class="mf-proc-content">
+                  <div class="mf-proc-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 19h18" />
+                      <path d="M6 19V7h9a3 3 0 0 1 3 3v3h-5" />
+                      <path d="M8 13v3" stroke="#E5A922" />
+                      <rect x="7" y="4" width="4" height="3" rx="0.8" />
+                    </svg>
+                  </div>
+                  <h3>Stitching &amp;<br />Assembly</h3>
+                </div>
+              </article>
+              <span class="mf-proc-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <strong>Stitching &amp;<br />Assembly</strong>
-          </div>
 
-          <span class="mf-step-connector" aria-hidden="true"><span></span></span>
-
-          <!-- Step 5 -->
-          <div class="mf-process-step">
-            <div class="mf-step-circle">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.7"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" stroke="#E5A922" stroke-width="2" />
-              </svg>
+            <!-- Step 5: Quality Inspection -->
+            <div class="mf-proc-item">
+              <article class="mf-proc-box">
+                <span class="mf-proc-gold-rim" aria-hidden="true"></span>
+                <div class="mf-proc-frame">
+                  <img src="assets/images/mf-proc-qc.jpg" alt="Garment quality control production floor inspection"
+                    class="mf-proc-photo" />
+                  <svg class="mf-proc-wave" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,48 C68,66 155,8 240,22 L240,120 L0,120 Z" fill="url(#mfWaveNavy)" />
+                  </svg>
+                </div>
+                <div class="mf-proc-content">
+                  <div class="mf-proc-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" stroke="#E5A922" stroke-width="2" />
+                    </svg>
+                  </div>
+                  <h3>Quality<br />Inspection</h3>
+                </div>
+              </article>
+              <span class="mf-proc-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <strong>Quality<br />Inspection</strong>
-          </div>
 
-          <span class="mf-step-connector" aria-hidden="true"><span></span></span>
-
-          <!-- Step 6 -->
-          <div class="mf-process-step">
-            <div class="mf-step-circle">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#082348" stroke-width="1.7"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path
-                  d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                <path d="m3.3 7 8.7 5 8.7-5" />
-                <path d="M12 22V12" />
-              </svg>
+            <!-- Step 6: Finishing & Packing -->
+            <div class="mf-proc-item">
+              <article class="mf-proc-box">
+                <span class="mf-proc-gold-rim" aria-hidden="true"></span>
+                <div class="mf-proc-frame">
+                  <img src="assets/images/formal-main.jpg"
+                    alt="Freshly pressed and folded men's dress shirts ready for export packing"
+                    class="mf-proc-photo" />
+                  <svg class="mf-proc-wave" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,48 C68,66 155,8 240,22 L240,120 L0,120 Z" fill="url(#mfWaveNavy)" />
+                  </svg>
+                </div>
+                <div class="mf-proc-content">
+                  <div class="mf-proc-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                      <path d="m3.3 7 8.7 5 8.7-5" />
+                      <path d="M12 22V12" />
+                    </svg>
+                  </div>
+                  <h3>Finishing &amp;<br />Packing</h3>
+                </div>
+              </article>
             </div>
-            <strong>Finishing &amp;<br />Packing</strong>
           </div>
         </div>
       </div>
@@ -423,9 +502,10 @@
       <div class="ab-container">
         <div class="mf-infra-grid">
           <div class="mf-infra-copy reveal">
-            <div class="ab-kicker-row">
+            <div class="mf-kicker-row">
               <span class="ab-kicker-dash" aria-hidden="true"></span>
               <span>OUR INFRASTRUCTURE</span>
+              <span class="ab-kicker-dash" aria-hidden="true"></span>
             </div>
 
             <h2 class="ab-company-heading">
@@ -463,27 +543,27 @@
           </div>
 
           <div class="mf-slant-trio reveal" data-delay="90">
-            <div class="mf-slant-card">
-              <div class="mf-slant-inner">
-                <img src="assets/images/about-sewing-craft.jpg"
-                  alt="High-precision industrial stitching line craft" />
-              </div>
+            <div class="mf-slant-card mf-slant-has-gold-l">
               <span class="mf-slant-gold mf-slant-gold-bl" aria-hidden="true"></span>
+              <div class="mf-slant-inner">
+                <img src="assets/images/mfg-stitching.jpg"
+                  alt="High-speed K&K industrial double-needle stitching machinery" />
+              </div>
             </div>
 
             <div class="mf-slant-card">
               <div class="mf-slant-inner">
-                <img src="assets/images/bulk-rack-main.jpg"
+                <img src="assets/images/mens-shirts.jpg"
                   alt="Press-finished men's shirts aligned on export showroom hangers" />
               </div>
             </div>
 
-            <div class="mf-slant-card">
+            <div class="mf-slant-card mf-slant-has-gold-r">
+              <span class="mf-slant-gold mf-slant-gold-br" aria-hidden="true"></span>
               <div class="mf-slant-inner">
                 <img src="assets/images/mens-denim.jpg"
                   alt="Folded men's selvedge and enzyme-washed denim jeans stack" />
               </div>
-              <span class="mf-slant-gold mf-slant-gold-br" aria-hidden="true"></span>
             </div>
           </div>
         </div>
@@ -621,12 +701,22 @@
           </p>
 
           <div class="footer-role-badge">
-            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#E0A11B" stroke-width="1.9"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 31V15l7 5v-5l7 5v-5l7 5V9h7v22H4Z" />
-              <path d="M28 9c0-2.5 2-4 4-4" />
-              <path d="M9 26h2m5 0h2m5 0h2" />
-            </svg>
+            <span class="footer-role-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 20h20" stroke="#FFB81C" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M3.5 20v-8.5l5 3.4v-3.4l5 3.4v-3.4l3 2V4.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"
+                  fill="rgba(255, 184, 28, 0.18)" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" <path
+                  d="M2.5 20h19" stroke="#FFB81C" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M4 20v-9.2l4.8 3v-3l4.8 3v-3l2.6 1.6V5a1 1 0 0 1 1-1h1.8a1 1 0 0 1 1 1v15"
+                  fill="rgba(255, 184, 28, 0.22)" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M6.5 17.2h1.6M10.5 17.2h1.6M14.5 17.2h1.6" stroke="#FFB81C" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <rect x="6.2" y="15.2" width="2.2" height="2.2" rx="0.5" fill="#FFB81C" />
+                <rect x="10.4" y="15.2" width="2.2" height="2.2" rx="0.5" fill="#FFB81C" />
+                <rect x="14.6" y="15.2" width="2.2" height="2.2" rx="0.5" fill="#FFB81C" />
+              </svg>
+            </span>
             <div>
               <strong>Manufacturer, Wholesaler &amp; Exporter</strong>
               <span>of Men's Apparel</span>
@@ -639,11 +729,16 @@
           <h4 class="footer-heading">Quick Links</h4>
           <span class="footer-gold-rule footer-gold-rule-sm" aria-hidden="true"></span>
           <ul class="footer-arrow-links">
-            <li><a href="index.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Home</span></a></li>
-            <li><a href="about.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>About Us</span></a></li>
-            <li><a href="products.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Products</span></a></li>
-            <li><a href="manufacturing.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Manufacturing</span></a></li>
-            <li><a href="contact.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Contact</span></a></li>
+            <li><a href="index.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Home</span></a>
+            </li>
+            <li><a href="about.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>About Us</span></a>
+            </li>
+            <li><a href="products.html"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Products</span></a></li>
+            <li><a href="manufacturing.html"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Manufacturing</span></a></li>
+            <li><a href="contact.html"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Contact</span></a></li>
           </ul>
         </div>
 
@@ -652,11 +747,16 @@
           <h4 class="footer-heading">Our Products</h4>
           <span class="footer-gold-rule footer-gold-rule-sm" aria-hidden="true"></span>
           <ul class="footer-arrow-links">
-            <li><a href="product-detail.html?cat=denim-jeans"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Men's Denim Jeans</span></a></li>
-            <li><a href="product-detail.html?cat=casual-shirts"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Men's Casual Shirts</span></a></li>
-            <li><a href="product-detail.html?cat=formal-shirts"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Men's Formal Shirts</span></a></li>
-            <li><a href="product-detail.html?cat=private-label"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Customized Private Label Apparel</span></a></li>
-            <li><a href="product-detail.html?cat=bulk-wholesale"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Bulk Wholesale Garments</span></a></li>
+            <li><a href="product-detail.html?cat=denim-jeans"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Men's Denim Jeans</span></a></li>
+            <li><a href="product-detail.html?cat=casual-shirts"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Men's Casual Shirts</span></a></li>
+            <li><a href="product-detail.html?cat=formal-shirts"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Men's Formal Shirts</span></a></li>
+            <li><a href="product-detail.html?cat=private-label"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Customized Private Label Apparel</span></a></li>
+            <li><a href="product-detail.html?cat=bulk-wholesale"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Bulk Wholesale Garments</span></a></li>
           </ul>
         </div>
 
@@ -744,13 +844,18 @@
         <span class="bottom-v-sep" aria-hidden="true"></span>
 
         <div class="footer-partnership-cta">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#F0B938" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 15l5-5 5 3 4-3 5 5" />
-            <path d="M5 17l7 7c1.2 1.2 3.1 1.2 4.2 0l5.8-5.8" />
-            <path d="M18 14l7.5 7.5c1 1 1 2.6 0 3.5-1 1-2.5 1-3.5 0l-2-2" />
-            <path d="M31 16l-4 4" />
-          </svg>
+          <span class="footer-partnership-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.85" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m11 17 2 2a1 1 0 1 0 3-3" stroke="#FFB81C" />
+              <path
+                d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"
+                stroke="#FFFFFF" />
+              <path d="m21 3 1 11h-2" stroke="#FFB81C" />
+              <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" stroke="#FFFFFF" />
+              <path d="M3 4h8" stroke="#FFB81C" />
+            </svg>
+          </span>
           <div>
             <span>Let's Build a</span>
             <strong>Long-Term Partnership</strong>
@@ -762,14 +867,6 @@
         <p class="footer-copyright">
           &copy; <span id="year">2026</span> K&amp;K INTERNATIONAL PRIVATE LIMITED. All Rights Reserved.
         </p>
-
-        <div class="footer-legal-links">
-          <a href="about.html">Privacy Policy</a>
-          <span aria-hidden="true">|</span>
-          <a href="manufacturing.html">Manufacturing</a>
-          <span aria-hidden="true">|</span>
-          <a href="contact.html">Sitemap</a>
-        </div>
       </div>
     </div>
   </footer>
@@ -998,7 +1095,8 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=125"></script>
+  <script src="script.js?v=143"></script>
+  <script src="script.js?v=144"></script>
 </body>
 
 </html>

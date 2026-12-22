@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=126" />
+  <link rel="stylesheet" href="styles.css?v=145" />
 </head>
 
 <body>
@@ -71,7 +71,6 @@
         </div>
       </div>
     </div>
-    <div class="top-bar-corner-accent" aria-hidden="true"></div>
   </div>
 
   <!-- Main Header -->
@@ -117,19 +116,20 @@
             <a href="product-detail.html?cat=bulk-wholesale" class="dropdown-item" role="menuitem">Bulk Wholesale Garments</a>
           </div>
         </div>
-        <a href="#manufacturing" class="nav-link">Manufacturing</a>
+        <a href="manufacturing.html" class="nav-link">Manufacturing</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
         <a href="#enquiry" class="btn-header-quote" data-open-enquiry>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <path d="M14 2v6h6" />
+            <polygon points="14 2 20 8 14 8" fill="#FFB200" stroke="#FFB200" />
             <path d="M9 13h6" />
             <path d="M9 17h4" />
           </svg>
+          <span class="btn-quote-sep" aria-hidden="true"></span>
           <span>Request a Quote</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -148,7 +148,7 @@
         <a href="#top" class="mobile-nav-link">Home</a>
         <a href="about.html" class="mobile-nav-link">About Us</a>
         <a href="products.html" class="mobile-nav-link">Products</a>
-        <a href="#manufacturing" class="mobile-nav-link">Manufacturing</a>
+        <a href="manufacturing.html" class="mobile-nav-link">Manufacturing</a>
         <a href="contact.html" class="mobile-nav-link">Contact</a>
       </nav>
       <div class="mobile-drawer-contact">
@@ -345,7 +345,7 @@
           </div>
 
           <div class="about-cta-row">
-            <a href="#categories" class="btn-about-explore">
+            <a href="about.html" class="btn-about-explore">
               <span>EXPLORE MORE</span>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1512,12 +1512,17 @@
           </p>
 
           <div class="footer-role-badge">
-            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#E0A11B" stroke-width="1.9"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 31V15l7 5v-5l7 5v-5l7 5V9h7v22H4Z" />
-              <path d="M28 9c0-2.5 2-4 4-4" />
-              <path d="M9 26h2m5 0h2m5 0h2" />
-            </svg>
+            <span class="footer-role-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.5 20h19" stroke="#FFB81C" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M4 20v-9.2l4.8 3v-3l4.8 3v-3l2.6 1.6V5a1 1 0 0 1 1-1h1.8a1 1 0 0 1 1 1v15"
+                  fill="rgba(255, 184, 28, 0.22)" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <rect x="6.2" y="15.2" width="2.2" height="2.2" rx="0.5" fill="#FFB81C" />
+                <rect x="10.4" y="15.2" width="2.2" height="2.2" rx="0.5" fill="#FFB81C" />
+                <rect x="14.6" y="15.2" width="2.2" height="2.2" rx="0.5" fill="#FFB81C" />
+              </svg>
+            </span>
             <div>
               <strong>Manufacturer, Wholesaler &amp; Exporter</strong>
               <span>of Men's Apparel</span>
@@ -1533,7 +1538,9 @@
             <li><a href="#top"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>Home</span></a></li>
             <li><a href="about.html"><span class="arrow-glyph" aria-hidden="true">&rarr;</span><span>About Us</span></a>
             </li>
-            <li><a href="#manufacturing"><span class="arrow-glyph"
+            <li><a href="products.html"><span class="arrow-glyph"
+                  aria-hidden="true">&rarr;</span><span>Products</span></a></li>
+            <li><a href="manufacturing.html"><span class="arrow-glyph"
                   aria-hidden="true">&rarr;</span><span>Manufacturing</span></a></li>
             <li><a href="contact.html"><span class="arrow-glyph"
                   aria-hidden="true">&rarr;</span><span>Contact</span></a>
@@ -1639,13 +1646,16 @@
         <span class="bottom-v-sep" aria-hidden="true"></span>
 
         <div class="footer-partnership-cta">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#F0B938" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 15l5-5 5 3 4-3 5 5" />
-            <path d="M5 17l7 7c1.2 1.2 3.1 1.2 4.2 0l5.8-5.8" />
-            <path d="M18 14l7.5 7.5c1 1 1 2.6 0 3.5-1 1-2.5 1-3.5 0l-2-2" />
-            <path d="M31 16l-4 4" />
-          </svg>
+          <span class="footer-partnership-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.85" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m11 17 2 2a1 1 0 1 0 3-3" stroke="#FFB81C" />
+              <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" stroke="#FFFFFF" />
+              <path d="m21 3 1 11h-2" stroke="#FFB81C" />
+              <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" stroke="#FFFFFF" />
+              <path d="M3 4h8" stroke="#FFB81C" />
+            </svg>
+          </span>
           <div>
             <span>Let's Build a</span>
             <strong>Long-Term Partnership</strong>
@@ -1657,14 +1667,6 @@
         <p class="footer-copyright">
           &copy; <span id="year">2026</span> K&amp;K INTERNATIONAL PRIVATE LIMITED. All Rights Reserved.
         </p>
-
-        <div class="footer-legal-links">
-          <a href="#about">Privacy Policy</a>
-          <span aria-hidden="true">|</span>
-          <a href="#testimonials">Terms &amp; Conditions</a>
-          <span aria-hidden="true">|</span>
-          <a href="#contact">Sitemap</a>
-        </div>
       </div>
     </div>
   </footer>
@@ -1880,7 +1882,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=126"></script>
+  <script src="script.js?v=145"></script>
 </body>
 
 </html>
