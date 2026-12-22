@@ -6124,13 +6124,18 @@ body.modal-open {
 /* Our Strengths 5-Column Strip */
 .ab-strengths-section {
   position: relative;
-  padding: 58px 28px 66px;
-  background: #FFFFFF;
+  overflow: hidden;
+  padding: 68px 28px 76px;
+  background-color: #F6F9FE;
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(244, 195, 56, 0.13), transparent 36%),
+    radial-gradient(circle at 88% 82%, rgba(11, 42, 88, 0.06), transparent 38%),
+    repeating-linear-gradient(135deg, rgba(8, 35, 72, 0.014) 0 1px, transparent 1px 18px);
 }
 
 .ab-strengths-header {
   text-align: center;
-  margin-bottom: 38px;
+  margin-bottom: 42px;
 }
 
 .ab-kicker-center {
@@ -6150,52 +6155,126 @@ body.modal-open {
   margin: 0;
 }
 
+.ab-strengths-sub {
+  margin: 12px auto 0;
+  max-width: 600px;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #4D5E78;
+}
+
 .ab-strengths-strip {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .ab-strength-item {
-  flex: 1;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 12px 10px;
-  gap: 16px;
+  padding: 32px 18px 28px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  border: 1px solid rgba(10, 35, 72, 0.09);
+  box-shadow: 0 18px 42px -24px rgba(7, 29, 61, 0.16);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ab-strength-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, rgba(229, 174, 50, 0.2), #E5A91D, rgba(229, 174, 50, 0.2));
+  opacity: 0.55;
+  transition: opacity 0.3s ease, left 0.3s ease, right 0.3s ease;
+}
+
+.ab-strength-item::after {
+  content: '';
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 195, 56, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ab-strength-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(229, 169, 29, 0.5);
+  box-shadow: 0 26px 52px -20px rgba(7, 29, 61, 0.24);
+}
+
+.ab-strength-item:hover::before {
+  left: 0;
+  right: 0;
+  opacity: 1;
+}
+
+.ab-strength-num {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--font-times);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(217, 154, 24, 0.72);
 }
 
 .ab-strength-circle {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: #EAF1FA;
-  border: 1px solid rgba(11, 42, 88, 0.09);
-  display: grid;
-  place-items: center;
-  transition: transform 0.22s ease, background-color 0.22s ease;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #0E3770 0%, #071D3E 100%);
+  border: 1.5px solid rgba(255, 184, 28, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 22px -6px rgba(7, 29, 61, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.ab-strength-circle svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .ab-strength-item:hover .ab-strength-circle {
-  transform: translateY(-3px);
-  background: #DCE8F7;
+  transform: scale(1.06);
+  border-color: #FFB81C;
 }
 
 .ab-strength-item strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
   font-size: 0.96rem;
   font-weight: 700;
-  line-height: 1.36;
+  line-height: 1.28;
   color: #082348;
+  margin-bottom: 6px;
 }
 
-.ab-strength-sep {
-  width: 1px;
-  align-self: center;
-  height: 86px;
-  background: #E2E8F2;
-  flex-shrink: 0;
+.ab-strength-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #53657E;
 }
 
 /* About Partnership CTA Banner Above Footer */
@@ -6306,6 +6385,18 @@ body.modal-open {
   background: linear-gradient(90deg, #08234C 0%, rgba(8, 35, 76, 0.72) 28%, rgba(8, 35, 76, 0.08) 72%, rgba(8, 35, 76, 0) 100%);
 }
 
+@media (max-width: 1140px) {
+  .ab-strengths-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ab-strength-item {
+    flex: 0 1 calc((100% - 40px) / 3);
+  }
+}
+
 @media (max-width: 1040px) {
   .ab-cta-photo-wrap {
     width: 24%;
@@ -6320,14 +6411,8 @@ body.modal-open {
     gap: 34px;
   }
 
-  .ab-strengths-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .ab-strength-sep {
-    display: none;
+  .ab-strength-item {
+    flex: 0 1 calc((100% - 20px) / 2);
   }
 
   .ab-cta-card {
@@ -6356,11 +6441,11 @@ body.modal-open {
   }
 
   .ab-strengths-section {
-    padding: 42px 18px;
+    padding: 46px 18px;
   }
 
-  .ab-strengths-strip {
-    grid-template-columns: 1fr;
+  .ab-strength-item {
+    flex: 1 1 100%;
   }
 
   .ab-stats-row {
